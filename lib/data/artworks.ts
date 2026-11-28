@@ -27,8 +27,10 @@ export const allArtworks: Artwork[] = [
     return {
       slug: "lotus",
       title: "Lotus",
+      titles: { jp: "水のほとり（Lotus）", en: "Mizu no Hotori (Lotus)" },
       year: 2025,
       type: "Video Art",
+      typeLabel: "Music・Video Art",
       role: "Direction, Sound Production",
       thumbnail: photos?.thumbnail,
       thumbDisplay: { widthVw: 55, offsetY: 1 },

@@ -43,8 +43,12 @@ export interface Project {
 export interface Artwork {
   slug: string
   title: string
+  /** 一覧・個別の表示名。未指定のときは title。YouTube 照合は title のまま */
+  titles?: { jp: string; en: string }
   year: string | number
   type: string
+  /** 一覧・個別に出すカテゴリー表記。未指定のときは type。関連判定は type のまま */
+  typeLabel?: string
   role: string
   thumbnail?: string
   thumbDisplay?: ThumbDisplay

@@ -249,6 +249,12 @@ function HowWeAcceptDetail({
   )
 }
 
+const LOTUS_APPLE_MUSIC_EMBED_URL =
+  "https://embed.music.apple.com/jp/album/%E6%B0%B4%E3%81%AE%E3%81%BB%E3%81%A8%E3%82%8A-single/6838372764?l=en-US"
+
+const LOTUS_SPOTIFY_EMBED_URL =
+  "https://open.spotify.com/embed/album/0fmqvfZaijOi0Jc8StDPxq?utm_source=oembed"
+
 /** Video Art 個別ページ：Projects と同じ表示順、動画を大きく表示（Lotus, AMV, ruwet 等） */
 function VideoArtDetail({
   item,
@@ -264,6 +270,8 @@ function VideoArtDetail({
   const { theme } = useTheme()
   const creditColor = layer2(theme)
   const supplementColor = layer3(theme)
+  const heading = item.titles?.[lang] ?? item.title
+  const category = item.typeLabel ?? item.type
 
   return (
     <div
@@ -272,7 +280,7 @@ function VideoArtDetail({
     >
       {/* 1. タイトル */}
       <h1 className="text-lg tracking-wide mb-2" style={{ color: layer1(theme) }}>
-        {item.title}
+        {heading}
       </h1>
       {/* 2. メタ情報 */}
       <p
@@ -280,7 +288,7 @@ function VideoArtDetail({
         style={{ color: supplementColor, letterSpacing: supplementLetterSpacing }}
       >
         {item.year}
-        {item.type ? ` · ${item.type}` : ""}
+        {category ? ` · ${category}` : ""}
         {item.role ? ` · ${item.role}` : ""}
       </p>
       {/* 3. メイン画像（動画・左基軸維持・左右余白均等＝幅80vw） */}
@@ -294,6 +302,35 @@ function VideoArtDetail({
           </div>
         </div>
       </figure>
+      {item.slug === "lotus" && (
+        <>
+          <figure className="mb-12 m-0 self-start">
+            <div className="w-full md:w-[60vw] md:max-w-[70vw]">
+              <iframe
+                src={LOTUS_APPLE_MUSIC_EMBED_URL}
+                title={`${heading} — Apple Music`}
+                allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
+                sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
+                className="block w-full border-0"
+                style={{ height: 450 }}
+              />
+            </div>
+          </figure>
+          <figure className="mb-12 m-0 self-start">
+            <div className="w-full md:w-[60vw] md:max-w-[70vw]">
+              <iframe
+                src={LOTUS_SPOTIFY_EMBED_URL}
+                title={`${heading} — Spotify`}
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                allowFullScreen
+                loading="lazy"
+                className="block w-full border-0"
+                style={{ height: 352 }}
+              />
+            </div>
+          </figure>
+        </>
+      )}
       {/* 4. 詳細テキスト（Video Art は通常なし） */}
       {/* 5. Credits */}
       <div className="space-y-1.5 mb-6 text-[0.75rem]">

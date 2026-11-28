@@ -15,7 +15,10 @@ export default async function EnArtworkDetailPage({
   const { slug } = await params
   const artwork = allArtworks.find((a) => a.slug === slug)
   if (!artwork) notFound()
-  const relatedArtworks = getRelatedArtworks(artwork, allArtworks).map((a) => ({ slug: a.slug, title: a.title }))
+  const relatedArtworks = getRelatedArtworks(artwork, allArtworks).map((a) => ({
+    slug: a.slug,
+    title: a.titles?.en ?? a.title,
+  }))
   return (
     <PageLayout lang="en">
       <DetailPageContent

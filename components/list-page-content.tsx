@@ -41,6 +41,7 @@ function ListItems({
   categoryColor,
   setHoverSlug,
   onItemEnter,
+  lang,
   itemClassName = "group text-base md:text-[17px] block",
 }: {
   items: Item[]
@@ -49,6 +50,7 @@ function ListItems({
   categoryColor: string
   setHoverSlug: (slug: string | null) => void
   onItemEnter?: (slug: string) => void
+  lang: "jp" | "en"
   itemClassName?: string
 }) {
   return (
@@ -76,7 +78,7 @@ function ListItems({
           }}
           onMouseLeave={() => setHoverSlug(null)}
         >
-          {item.title}
+          {"titles" in item && item.titles ? item.titles[lang] : item.title}
           <span
             className="opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-150"
             style={{
@@ -86,7 +88,7 @@ function ListItems({
             }}
           >
             {" "}
-            ー {item.type}
+            ー {"typeLabel" in item && item.typeLabel ? item.typeLabel : item.type}
           </span>
         </AnimatedLink>
       ))}
@@ -191,6 +193,7 @@ export function ListPageContent({
               getTitleStyle={getTitleStyle}
               categoryColor={categoryColor}
               setHoverSlug={setHoverSlug}
+              lang={lang}
             />
           </div>
           <div aria-hidden style={{ flex: "1 1 0", minHeight: 0 }} />
@@ -227,6 +230,7 @@ export function ListPageContent({
                 categoryColor={categoryColor}
                 setHoverSlug={setHoverSlug}
                 onItemEnter={handleEnter}
+                lang={lang}
                 itemClassName="project-list-item group text-base md:text-[17px] block"
               />
             </div>
@@ -262,6 +266,7 @@ export function ListPageContent({
                 categoryColor={categoryColor}
                 setHoverSlug={setHoverSlug}
                 onItemEnter={handleEnter}
+                lang={lang}
                 itemClassName="project-list-item group text-base md:text-[17px] block"
               />
             </div>
